@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧬 MedGemma Lab Explainer
 
-## Getting Started
+AI-powered lab report analyzer that explains your blood test results in **simple English** and **Hindi**. Upload a PDF/TXT lab report or paste text — get instant, visual, easy-to-understand explanations.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-3-38bdf8?logo=tailwindcss)
+![Gemini](https://img.shields.io/badge/Gemini_AI-2.5_Flash-4285F4?logo=google)
+
+## ✨ Features
+
+- **PDF & Text Upload** — Drag-drop lab reports (PDF/TXT) or paste text directly
+- **Smart PDF Parsing** — Extracts lab values from tables and text using `pdfplumber`
+- **75+ Lab Tests Recognized** — CBC, LFT, Lipid Panel, Thyroid, Kidney, Liver, and more
+- **AI Summary & Advice** — Powered by Google Gemini 2.5 Flash
+- **Bilingual** — Full support for English and Hindi (Devanagari)
+- **Visual Charts** — Bar charts and risk gauge for quick assessment
+- **Abnormal Flags** — Clearly highlights HIGH/LOW values with color-coded badges
+- **Medical Term Glossary** — Click any medical term for a simple explanation
+- **Privacy First** — No data stored on server; everything processed in-memory
+- **Sample Reports** — Try with built-in CBC and LFT demo reports
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** 18+ and **npm**
+- **Python** 3.8+ (for PDF extraction)
+- **Google Gemini API Key** ([get one free](https://aistudio.google.com/app/apikey))
+
+### Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/<your-username>/medgemma-lab-explainer.git
+cd medgemma-lab-explainer
+
+# Install Node.js dependencies
+npm install
+
+# Install Python dependency (for PDF parsing)
+pip install pdfplumber
+
+# Set up environment variables
+cp .env.example .env.local
+# Edit .env.local and add your GEMINI_API_KEY
+```
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                    # Homepage with upload
+│   │   ├── results/[id]/page.tsx       # Results page
+│   │   ├── demo/page.tsx               # Live demo page
+│   │   └── api/
+│   │       ├── analyze-report/route.ts # Main analysis API
+│   │       └── define-term/route.ts    # Medical term definitions
+│   ├── components/                     # React UI components
+│   └── lib/
+│       ├── lab-knowledge.ts            # 75+ lab test configurations
+│       ├── types.ts                    # TypeScript types
+│       └── demo-data.ts               # Sample reports
+├── pdf_extractor.py                    # PDF text/table extraction
+├── medgemma_server.py                  # Optional: local MedGemma model server
+├── medgemma_definition.py              # Optional: local term definition script
+└── .env.example                        # Environment variable template
+```
 
-## Learn More
+## 🔧 How It Works
 
-To learn more about Next.js, take a look at the following resources:
+1. **Upload** — User uploads a PDF/TXT lab report or pastes text
+2. **Extract** — `pdf_extractor.py` uses `pdfplumber` to extract text and tables from PDFs
+3. **Parse** — `route.ts` parses lab values using table analysis, text regex, and a knowledge base of 75+ tests
+4. **Analyze** — Google Gemini AI generates a plain-language summary and actionable advice
+5. **Display** — Results shown with charts, flags, and bilingual explanations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧪 Supported Lab Tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+CBC, Hemoglobin, WBC, RBC, Platelets, MCV, MCH, MCHC, RDW, Neutrophils, Lymphocytes, Monocytes, Eosinophils, Basophils, ESR, Blood Glucose, HbA1c, Creatinine, BUN, Uric Acid, Total Cholesterol, LDL, HDL, Triglycerides, VLDL, Total Bilirubin, Direct Bilirubin, SGOT/AST, SGPT/ALT, ALP, GGT, Total Protein, Albumin, Globulin, A/G Ratio, Sodium, Potassium, Chloride, Calcium, TSH, T3, T4, Free T3, Free T4, Vitamin D, Vitamin B12, Iron, Ferritin, TIBC, CRP, PSA, eGFR, and many more.
 
-## Deploy on Vercel
+## 🤝 Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Contributions are welcome! Please open an issue or submit a pull request.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+Built with ❤️ using Next.js, TypeScript, and Google Gemini AI
