@@ -302,9 +302,32 @@ export default function ResultsPage() {
                                 Powered by MedGemma
                             </span>
                         </div>
-                        <p className="text-sm text-foreground/80 leading-relaxed">
-                            {isHindi && result.explanationHi ? result.explanationHi : result.explanation}
-                        </p>
+                        <ul className="space-y-2.5 text-sm leading-relaxed text-foreground/80 list-none pl-0">
+                            {(() => {
+                                const raw = isHindi && result.explanationHi ? result.explanationHi : result.explanation;
+                                const explanationText = Array.isArray(raw) ? raw.join("\n") : String(raw || "");
+                                // Split on newlines, numbered patterns, or sentence-ending periods followed by a new sentence
+                                const points = explanationText
+                                    .split(/\n|(?<=\.)\s*(?=\d+\.\s)|(?<=\.)\s{2,}/)
+                                    .map((s: string) => s.trim())
+                                    .filter((s: string) => s.length > 0);
+
+                                if (points.length <= 1) {
+                                    return <li className="whitespace-pre-wrap">{explanationText}</li>;
+                                }
+
+                                return points.map((point: string, i: number) => {
+                                    const cleaned = point.replace(/^\d+\.\s*/, "").trim();
+                                    if (!cleaned) return null;
+                                    return (
+                                        <li key={i} className="flex items-start gap-2.5">
+                                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
+                                            <span>{cleaned}</span>
+                                        </li>
+                                    );
+                                });
+                            })()}
+                        </ul>
                     </CardContent>
                 </Card>
 

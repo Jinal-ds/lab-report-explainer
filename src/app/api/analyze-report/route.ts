@@ -544,11 +544,11 @@ async function callMedGemma(labValues: LabValue[], language: string): Promise<{
                     parts: [{
                         text: `You are MedGemma, a medical lab report summarizer. ${langInstruction}
 
-Write a SHORT summary (6-8 sentences MAX) of the patient's lab results.
+Write a SHORT summary of the patient's lab results as 5-7 separate numbered points (one finding per point).
 Be conversational, like a doctor giving a quick verbal summary.
 This is NOT a diagnosis — mention consulting a doctor.
 
-For the advice section, provide 5-6 SPECIFIC, ACTIONABLE health recommendations based on the actual lab values. Each recommendation should be numbered and specific to the patient's results (e.g., diet changes, lifestyle modifications, follow-up tests, specific nutrients to focus on). Do NOT give generic advice.
+For the advice section, provide 5-6 SPECIFIC, ACTIONABLE health recommendations as numbered points based on the actual lab values. Each recommendation should be on its own line and specific to the patient's results (e.g., diet changes, lifestyle modifications, follow-up tests, specific nutrients to focus on). Do NOT give generic advice like "consult your doctor" as the only advice.
 
 Respond ONLY with valid JSON.` }]
                 },
@@ -558,7 +558,7 @@ Respond ONLY with valid JSON.` }]
 
 ${labSummary}${labValues.length > 50 ? `\n\n(Showing top 50 of ${labValues.length} tests)` : ""}
 
-Respond with JSON: {"summary": "6-8 sentence summary of findings", "advice": "5-6 numbered specific health recommendations based on these lab values"}`
+Respond with JSON: {"summary": "numbered list of findings, one per line like:\n1. Finding one.\n2. Finding two.", "advice": "numbered list of recommendations, one per line like:\n1. Recommendation one.\n2. Recommendation two."}`
                     }]
                 }],
                 generationConfig: {
@@ -598,7 +598,7 @@ Respond with JSON: {"summary": "6-8 sentence summary of findings", "advice": "5-
                 if (parsed.summary || parsed.explanation) {
                     return {
                         explanation: parsed.summary || parsed.explanation,
-                        advice: parsed.advice || "Please consult your doctor for a detailed interpretation.",
+                        advice: parsed.advice || parsed.recommendations || "Please consult your doctor for a detailed interpretation of these results.",
                     };
                 }
             } catch {
@@ -609,7 +609,7 @@ Respond with JSON: {"summary": "6-8 sentence summary of findings", "advice": "5-
         // If JSON fails, use the cleaned text
         return {
             explanation: cleaned,
-            advice: "Please consult your doctor for a detailed interpretation.",
+            advice: "1. Please consult your doctor for a detailed interpretation of these results.\n2. Bring this report to your next appointment for discussion.\n3. Do not make any changes to your medication without medical guidance.",
         };
 
     } catch (error: any) {
